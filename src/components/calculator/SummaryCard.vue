@@ -37,7 +37,7 @@ const rows = computed(() => {
     [multi.value ? 'Kebutuhan cat (total)' : 'Kebutuhan cat', ok ? `${rg(R.totLo, R.totHi)} kg` : '–'],
     ['Total kemasan', ok ? `${f0(R.kg)} kg` : '–'],
     ['Perkiraan sisa', ok ? `± ${f1(Math.max(0, R.sisa))} kg` : '–'],
-    multi.value ? ['Jumlah bidang', `${list.value.length} bidang`] : ['Loss factor', ok ? lossText(one.value, R.items[0]) : '–']
+    multi.value ? ['Jumlah bidang', `${list.value.length} bidang`] : ['Loss factor keseluruhan', ok ? lossText(one.value, R.items[0]) : '–']
   ];
 });
 

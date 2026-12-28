@@ -117,8 +117,8 @@ export async function drawReport(R, S) {
         ? [['Luas bidang', `${fs(b.kotor)} m²`], ['Bagian tidak dicat', `− ${fs(b.potong)} m²`], ['Luas dicat', `${fs(ri.area)} m²`]]
         : [['Luas permukaan', `${fs(ri.area)} m²`]]),
       ['Dihitung dari', b.src || 'diisi langsung'],
-      ['Jenis bidang', `${bidangName(b)} (${ri.lfB}%)`],
-      ['Metode aplikasi', `${CONFIG.loss.metode[b.metode][0]} (${ri.lfM}%)`],
+      ['Jenis bidang', `${bidangName(b)} (Loss factor ${ri.lfB}%)`],
+      ['Metode aplikasi', `${CONFIG.loss.metode[b.metode][0]} (Loss factor ${ri.lfM}%)`],
       ['Jumlah lapis', `${b.lapis} lapis`],
       ['Pengenceran air', `${b.encer}%`],
       ['Daya sebar', `${rg(ri.dsLo, ri.dsHi)} m²/kg per lapis`],
@@ -173,7 +173,7 @@ function drawBidangTable(g, R, S, W, H) {
     fitText(g, bidangName(b), 132, y, W - 160 - 52 - rw - 40, 700, 26, SANS);
     if (two) {
       const meta = [
-        `${CONFIG.loss.metode[b.metode][0]}, ${b.lapis} lapis, pengenceran ${b.encer}%, loss ${Math.round(ri.lf * 100)}%`,
+        `${CONFIG.loss.metode[b.metode][0]}, ${b.lapis} lapis, pengenceran ${b.encer}%, loss factor keseluruhan ${Math.round(ri.lf * 100)}%`,
         hasCut(b) ? `${fs(b.kotor)} m² − ${fs(b.potong)} m² tidak dicat` : b.src ? `dari ${b.src}` : ''
       ].filter(Boolean).join(' · ');
       g.fillStyle = '#5a628a';

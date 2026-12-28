@@ -261,7 +261,7 @@ const [KG_PAIL] = CONFIG.kemasan;
 /** "2 pail 25 kg" */
 export const packWords = (r) => (r.n25 ? `${r.n25} ${PAIL} ${KG_PAIL} kg` : '–');
 
-/** loss factor satu bidang: "25% (roll + dinding)" */
+/** loss factor keseluruhan satu bidang (metode + jenis bidang): "25% (roll + dinding)" */
 export const lossText = (b, r) =>
   `${Math.round(r.lf * 100)}% (${CONFIG.loss.metode[b.metode][0].toLowerCase()} + ${b.bidang === 'vertikal' ? 'dinding' : b.bidang})`;
 
@@ -283,7 +283,7 @@ export function howSteps(R, S) {
     const L = S.list.map((b, i) => {
       const r = R.items[i];
       return [
-        `Bidang ${i + 1} · ${bidangName(b)}: ${fs(r.area)} m² ÷ ${rg(r.dsHi, r.dsLo, fs)} m²/kg + ${Math.round(r.lf * 100)}% loss × ${b.lapis} lapis = `,
+        `Bidang ${i + 1} · ${bidangName(b)}: ${fs(r.area)} m² ÷ ${rg(r.dsHi, r.dsLo, fs)} m²/kg + ${Math.round(r.lf * 100)}% loss factor keseluruhan × ${b.lapis} lapis = `,
         { b: `${rg(r.totLo, r.totHi)} kg` }
       ];
     });
@@ -299,7 +299,7 @@ export function howSteps(R, S) {
   ];
   if (r.d > 0) L.push([`Daya sebar dengan pengenceran ${s.encer}% = ${rg(r.dsLo, r.dsHi)} m²/kg per lapis`]);
   L.push([`Teoritis per lapis = ${fs(r.area)} ÷ ${rg(r.dsHi, r.dsLo, fs)} = `, { b: `${rg(r.theoLo, r.theoHi)} kg` }]);
-  L.push([`Praktis per lapis = teoritis + ${Math.round(r.lf * 100)}% loss factor = `, { b: `${rg(r.pracLo, r.pracHi)} kg` }]);
+  L.push([`Praktis per lapis = teoritis + ${Math.round(r.lf * 100)}% loss factor keseluruhan = `, { b: `${rg(r.pracLo, r.pracHi)} kg` }]);
   L.push([`${s.lapis} lapis = `, { b: `${rg(r.totLo, r.totHi)} kg` }]);
   L.push([`Kemasan dihitung dari angka tertinggi (${f1(r.totHi)} kg) dan dibulatkan ke atas: `, { b: `${packWords(R)} = ${f0(R.kg)} kg` }]);
   return L;
