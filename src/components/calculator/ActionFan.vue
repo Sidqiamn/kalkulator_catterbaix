@@ -1,6 +1,5 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import pinIcon from '../../assets/icons/lokasi.webp';
 import shopeeIcon from '../../assets/icons/shopee.webp';
 import tokopediaIcon from '../../assets/icons/tokopedia.webp';
 import waIcon from '../../assets/icons/whatsapp.webp';
@@ -14,7 +13,7 @@ import BaseIcon from '../ui/BaseIcon.vue';
 
 /**
  * Tombol "Hitung kebutuhan" + "Reset". Setelah dihitung, garis tergambar dari tombol ke ikon
- * Tokopedia, Shopee dan WhatsApp, lalu tombol "Find Us!" meluncur masuk.
+ * Tokopedia, Shopee dan WhatsApp.
  * Lebar >= 36rem: ikon bertumpuk di kanan tombol; lebih sempit: kipas ke bawah.
  */
 const { calc, st, calcRev, computing, stale, hitung, reset } = useCalculator();
@@ -23,7 +22,7 @@ const label = computed(() => (computing.value ? 'Menghitung…' : stale.value ? 
 const calm = prefersReducedMotion();
 
 /* urutan animasi (ms) */
-const T = { line: 90, pop: 380, popStep: 110, find: 760 };
+const T = { line: 90, pop: 380, popStep: 110 };
 
 /* ---------- tautan toko ---------- */
 const link = (v) => String(v || '').trim() || null;
@@ -41,7 +40,6 @@ const shops = computed(() => [
     aria: 'Pesan lewat WhatsApp'
   }
 ]);
-const findHref = link(CONFIG.tautan.maps);
 const onEmptyLink = (e, href, msg) => {
   if (href) return;
   e.preventDefault();
@@ -193,36 +191,6 @@ const dotBegin = (i) => `${1.5 + i * 0.35}s;s${calcRev.value}x${i}.end+2.2s`;
               </span>
             </li>
           </ul>
-
-          <!-- Find Us -->
-          <div
-            class="fan-slide mt-6 grid justify-items-center gap-2 @xl:mt-0 @xl:ml-[clamp(18px,5cqi,44px)] @xl:justify-items-start"
-            :style="{ '--d': `${T.find}ms` }"
-          >
-            <p class="max-w-[16em] text-center text-[13px] leading-[1.4] text-muted @xl:text-left">
-              Pesan lewat toko online kami, atau kunjungi cabang terdekat.
-            </p>
-            <a
-              :href="findHref || '#'"
-              :target="findHref ? '_blank' : undefined"
-              :rel="findHref ? 'noopener' : undefined"
-              class="group inline-flex h-[64px] items-center gap-4 rounded-full bg-[linear-gradient(180deg,#eceef3,#dfe2e9)] py-1.5 pr-1.5 pl-6 text-[19px] font-[650] text-ink no-underline shadow-[0_10px_22px_-14px_rgba(15,20,66,.5)] transition-[transform,box-shadow] duration-250 ease-soft hover:-translate-y-0.5 hover:shadow-[0_16px_28px_-14px_rgba(15,20,66,.55)]"
-              @click="onEmptyLink($event, findHref, 'Lokasi toko belum tersedia.')"
-            >
-              Find Us!
-              <span class="relative grid size-[52px] place-items-center overflow-hidden rounded-[14px] bg-white shadow-[0_2px_6px_rgba(15,20,66,.12)]">
-                <i aria-hidden="true" class="pin-ring absolute bottom-[7px] left-1/2 h-[9px] w-[30px] -translate-x-1/2 rounded-[50%] border-2 border-brand-red/55" />
-                <img
-                  :src="pinIcon"
-                  alt=""
-                  width="160"
-                  height="160"
-                  class="pin-drop relative size-[40px] transition-transform duration-300 ease-soft group-hover:-translate-y-1"
-                  :style="{ '--d': `${T.find + 160}ms` }"
-                />
-              </span>
-            </a>
-          </div>
         </div>
       </template>
     </div>

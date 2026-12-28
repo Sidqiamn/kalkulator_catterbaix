@@ -40,10 +40,7 @@ export const CONFIG = {
     shopee: 'https://s.shopee.co.id/qlj0xFPZh',
     // nomor WhatsApp toko (mis. '6281234567890') -> chat terbuka dengan pesan pesanan berisi hasil hitung;
     // boleh juga tautan lengkap (https://...). Kosong = memakai `whatsapp` di atas.
-    whatsapp: '6281313777570',
-    // tombol "Find Us!": halaman ini tidak punya peta, jadi membuka peta cabang di situs utama.
-    // Boleh diganti tautan Google Maps. Kosong = pesan "belum tersedia".
-    maps: 'https://catterbaix-bgp.vercel.app/#lokasi'
+    whatsapp: '6281313777570'
   }
 };
 

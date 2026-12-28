@@ -5,7 +5,7 @@ Halaman kalkulator dengan ember 3D Terbaix. Bagian kalkulator, header, logo dan 
 
 - **Intro sekaligus pemuat konten**: logo Terbaix tampil sambil memuat font, gambar dan ember 3D. Halaman baru dibuka setelah ember siap bergerak.
 - **Hero 3D**: ember berputar masuk, bisa diseret, ada tombol **Buka tutup**, dan tutupnya terbuka saat halaman digulir.
-- **Kalkulator**: nama proyek + nomor HP, beberapa bidang, popup hitung luas dengan pengurangan jendela/pintu, 1–2 lapis, hasil dalam pail 25 kg, tombol Tokopedia/Shopee/WhatsApp/Find Us, simpan PDF/PNG/teks, riwayat.
+- **Kalkulator**: nama proyek + nomor HP, beberapa bidang, popup hitung luas dengan pengurangan jendela/pintu, 1–2 lapis, hasil dalam pail 25 kg, tombol Tokopedia/Shopee/WhatsApp, simpan PDF/PNG/teks, riwayat.
 
 ## Menjalankan
 
@@ -27,7 +27,7 @@ Hosting: unggah isi `dist/` ke hosting statis apa saja. Di Vercel, pilih preset 
 | `dayaSebarHitung`, `loss`, `pengenceranMaks` | angka rumus |
 | `kemasan`, `namaKemasan` | kemasan (hanya pail 25 kg) |
 | `lapisMaks` | pilihan jumlah lapis (2) |
-| `tautan` | alamat Tokopedia, Shopee, nomor WhatsApp dan tujuan **Find Us!** |
+| `tautan` | alamat Tokopedia, Shopee, dan nomor WhatsApp |
 | `database.url` | Google Apps Script penerima data. Setiap klik **Hitung kebutuhan** mengirim satu baris (termasuk nama proyek dan nomor HP). Kosongkan `''` untuk mematikan. |
 
 ## Intro dan ember 3D
