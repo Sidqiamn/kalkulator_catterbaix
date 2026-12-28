@@ -121,7 +121,6 @@ export async function drawReport(R, S) {
       ['Metode aplikasi', `${CONFIG.loss.metode[b.metode][0]} (Loss factor ${ri.lfM}%)`],
       ['Jumlah lapis', `${b.lapis} lapis`],
       ['Pengenceran air', `${b.encer}%`],
-      ['Daya sebar', `${rg(ri.dsLo, ri.dsHi)} m²/kg per lapis`],
       ['Kebutuhan teoritis per lapis', `${rg(ri.theoLo, ri.theoHi)} kg`],
       ['Kebutuhan praktis per lapis', `${rg(ri.pracLo, ri.pracHi)} kg`],
       ['Perkiraan sisa cat', `± ${f1(Math.max(0, R.sisa))} kg`]

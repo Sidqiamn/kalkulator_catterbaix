@@ -6,9 +6,12 @@ export const cx = (...a) => a.filter(Boolean).join(' ');
 
 const NFC = {};
 const nf = (d) => NFC[d] || (NFC[d] = new Intl.NumberFormat('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }));
-export const f1 = (v) => nf(1).format(v);
+/** buang desimal yang isinya nol semua: "2.500,0" -> "2.500" */
+const trim = (s) => s.replace(/,0+$/, '');
+/** paling banyak satu / dua angka di belakang koma; angka bulat ditulis tanpa koma */
+export const f1 = (v) => trim(nf(1).format(v));
+export const f2 = (v) => trim(nf(2).format(v));
 export const f0 = (v) => nf(0).format(v);
-export const f2 = (v) => nf(2).format(v);
 /** angka bulat tanpa desimal, selain itu satu desimal */
 export const fs = (v) => (Math.abs(v - Math.round(v)) < 0.05 ? f0(v) : f1(v));
 

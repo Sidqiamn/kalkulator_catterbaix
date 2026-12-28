@@ -34,6 +34,8 @@ Jangan diubah tanpa diminta:
 - Penulisan loss factor:
   - gabungan metode dan bidang: `loss factor keseluruhan 40%`
   - per bagian: `Plafon (Loss factor 25%)`, `Air spray (Loss factor 15%)`
+- Angka bulat ditulis tanpa koma: `2.500 kg`, bukan `2.500,0 kg`. Sudah diatur di `src/lib/format.js`.
+- Tabel di PDF/PNG tidak memuat baris "Daya sebar".
 - Ember 3D harus tajam. Jangan menurunkan resolusinya demi kecepatan.
 
 ## Ubah di mana
