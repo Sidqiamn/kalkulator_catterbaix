@@ -6,7 +6,6 @@ export const ICONS = {
     '<rect x="5" y="3" width="14" height="18" rx="2.5"/>' +
     '<path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5v2.5M8.5 18.5h.01M12 18.5h.01"/>',
   download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
-  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
   chat: '<path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 10.5c.3 1.8 2.3 3.8 4.3 4.3l1.2-1.2 1.8.8"/>',
   rotate:
     '<path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20 8"/><path d="M20 3.5V8h-4.5"/>' +

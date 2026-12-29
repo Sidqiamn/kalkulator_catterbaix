@@ -1,11 +1,10 @@
-import { computed, effectScope, onMounted, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
+import { computed, effectScope, ref, shallowRef, watch } from 'vue';
 import { CONFIG } from '../config.js';
 import {
   AREA, BIDANG_MAX, CUT_MAX, applyPatch, areaInfo, calcKey, computeAll, cutWords, defaultCuts, freshState, loadState, newBidang, newCut,
-  phoneError, textSummary, viewOf
+  pdfWaLink, phoneError, textSummary, viewOf
 } from '../lib/calc.js';
-import { flushQueue, submitCalc } from '../lib/database.js';
-import { canDownloadFiles, copyText, saveFile } from '../lib/files.js';
+import { canDownloadFiles, copyText, isIOS, openTab, saveFile } from '../lib/files.js';
 import { clone, fs, prefersReducedMotion, slug } from '../lib/format.js';
 import { DRAFT_KEY, HISTORY_KEY, readHistory, store } from '../lib/storage.js';
 import { toast } from './useToast.js';
@@ -173,7 +172,6 @@ function createCalculator() {
     const snap = clone(S.value);
     const res = computeAll(snap);
     calc.value = { st: snap, r: res, at: Date.now() };
-    submitCalc(snap, res); // ke database spreadsheet (bila CONFIG.database.url diisi)
     calcRev.value++;
     computing.value = false;
     // kartu ringkasan berdenyut; memakai properti `scale` agar tidak bentrok dengan transform efek miring (tilt)
@@ -256,6 +254,21 @@ function createCalculator() {
   };
 
   /* ---------- simpan hasil (PDF, PNG atau teks) ---------- */
+  /**
+   * Setelah PDF terunduh: buka chat WhatsApp toko dengan pesan yang sudah terisi. Tautan wa.me tidak bisa
+   * membawa file, jadi PDF dilampirkan sendiri oleh pengunjung.
+   * Tab baru bisa diblokir browser, dan di iPhone/iPad menutupi konfirmasi unduhan: di situ lewat tombol notifikasi.
+   */
+  const lanjutWa = (href) => {
+    const opened = !isIOS() && openTab(href);
+    toast(
+      opened ? 'PDF terunduh. Lampirkan di chat WhatsApp, lalu kirim.' : 'PDF siap. Lanjutkan ke WhatsApp, lalu lampirkan PDF-nya.',
+      'Buka WhatsApp',
+      () => openTab(href),
+      20000
+    );
+  };
+
   /** hasil siap disimpan/dibagikan? bila belum, beri tahu cara memperbaruinya */
   const ensureResult = () => {
     if (!calc.value) {
@@ -292,7 +305,9 @@ function createCalculator() {
       const blob = await reportBlob(canvas, s.format);
       addHistory(name, res, s);
       const ok = await saveFile(`${slug(name)}-terbaix.${s.format}`, blob);
-      if (ok === true) toast(`${s.format.toUpperCase()} siap. Tersimpan juga di riwayat.`);
+      const wa = s.format === 'pdf' ? pdfWaLink() : null;
+      if (ok === true && wa) lanjutWa(wa);
+      else if (ok === true) toast(`${s.format.toUpperCase()} siap. Tersimpan juga di riwayat.`);
       else if (ok === false) toast('Penyimpanan dibatalkan. Hasil tetap ada di riwayat.');
       else {
         canFiles.value = false;
@@ -320,11 +335,4 @@ let instance = null;
 export function useCalculator() {
   if (!instance) instance = effectScope(true).run(createCalculator);
   return instance;
-}
-
-/** Kiriman ke spreadsheet yang tertunda (mis. sempat offline) dicoba lagi saat halaman dibuka */
-export function useDatabaseRetry() {
-  let t = 0;
-  onMounted(() => { t = setTimeout(flushQueue, 2500); });
-  onBeforeUnmount(() => clearTimeout(t));
 }

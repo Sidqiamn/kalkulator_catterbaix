@@ -1,5 +1,5 @@
 <script setup>
-import { useCalculator, useDatabaseRetry } from '../../composables/useCalculator.js';
+import { useCalculator } from '../../composables/useCalculator.js';
 import AreaDialog from './AreaDialog.vue';
 import MobileBar from './MobileBar.vue';
 import ProjectStep from './ProjectStep.vue';
@@ -8,7 +8,6 @@ import SummaryCard from './SummaryCard.vue';
 
 /* Kalkulator lengkap: langkah formulir di kiri, ringkasan lengket di kanan */
 const { els } = useCalculator();
-useDatabaseRetry();
 </script>
 
 <template>

@@ -17,10 +17,6 @@ npm run preview    # cek hasil build, http://localhost:4173/
 
 Butuh Node.js 20.19+ atau 22.12+. Tidak ada tes otomatis dan linter, jadi periksa perubahan dengan langkah di "Sebelum selesai".
 
-## Peringatan: tombol hitung mengirim data sungguhan
-
-Setiap klik **Hitung kebutuhan** mengirim satu baris (termasuk nama proyek dan nomor HP) ke spreadsheet milik pemilik, juga dari `localhost`. Saat menguji, blokir permintaan ke `script.google.com` di browser (DevTools > Network request blocking, atau intersepsi di skrip uji). Jangan memakai data pelanggan asli.
-
 ## Keputusan pemilik
 
 Jangan diubah tanpa diminta:
@@ -30,6 +26,8 @@ Jangan diubah tanpa diminta:
 - Jumlah lapis hanya 1 atau 2.
 - "Informasi proyek" (nama proyek, nomor HP) ada di paling atas formulir.
 - Setelah dihitung hanya muncul ikon Tokopedia, Shopee dan WhatsApp. Tombol "Find Us!" sudah dihapus.
+- Isian dan hasil hitung tidak dikirim atau dicatat ke mana pun. Pencatatan ke spreadsheet (Google Apps Script) sudah dilepas.
+- "Simpan PDF" mengunduh file, lalu membuka chat WhatsApp toko dengan pesan `PDF_WA_TEXT`. Kalimatnya dari pemilik.
 - Header biru navy dengan logo dari `components/ui/logoPaths.js`.
 - Penulisan loss factor:
   - gabungan metode dan bidang: `loss factor keseluruhan 40%`
@@ -42,10 +40,9 @@ Jangan diubah tanpa diminta:
 
 | Yang diubah | File |
 | --- | --- |
-| Angka rumus, kemasan, loss factor, tautan toko, database | `src/config.js` |
+| Angka rumus, kemasan, loss factor, tautan toko | `src/config.js` |
 | Rumus, teks langkah hitung, pesan WhatsApp | `src/lib/calc.js` |
 | Laporan PDF dan PNG (digambar di canvas) | `src/lib/report.js` |
-| Kolom yang dikirim ke spreadsheet | `src/lib/database.js` |
 | Isian, hasil, riwayat, aksi tombol | `src/composables/useCalculator.js` |
 | Formulir, popup luas, kartu ringkasan, ikon toko | `src/components/calculator/` |
 | Hero dan gerakan ember saat digulir | `src/components/hero/HeroBucket.vue` |
@@ -100,8 +97,11 @@ Hasil acuan (2 lapis):
 - Tulis nama kelas Tailwind secara utuh. Kelas yang dirangkai (`` `text-${warna}` ``) tidak ikut dibuat.
 - Setiap animasi baru harus menghormati `prefersReducedMotion()` atau media query `prefers-reduced-motion`.
 
-**Spreadsheet**
-- Nama dan urutan kolom di `buildRecord()` harus sama dengan Apps Script yang sudah terpasang (`integrasi/` di proyek `catterbaix_bgp`). Jangan mengubahnya sepihak.
+**WhatsApp**
+- Tautan `wa.me` hanya membawa teks, tidak bisa membawa file. PDF dilampirkan sendiri oleh pengunjung.
+- Di iPhone/iPad chat dibuka lewat tombol di notifikasi, bukan otomatis, supaya konfirmasi unduhan tidak tertutup.
+
+**Keamanan**
 - Semua kode di sini bisa dibaca pengunjung. Jangan menaruh kunci rahasia atau service account.
 
 ## Intro dan ember 3D

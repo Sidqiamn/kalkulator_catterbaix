@@ -5,12 +5,12 @@ const state = reactive({ msg: '', act: '', show: false, hasAct: false });
 let action = null;
 let timer = 0;
 
-/** toast(pesan, labelTombol?, aksi?) -> dengan tombol (mis. "Urungkan") bila ada aksi */
-export function toast(msg, act, fn) {
+/** toast(pesan, labelTombol?, aksi?, lamaMs?) -> dengan tombol (mis. "Urungkan") bila ada aksi */
+export function toast(msg, act, fn, ms = fn ? 6000 : 3800) {
   action = fn || null;
   Object.assign(state, { msg, act: act || 'Urungkan', show: true, hasAct: Boolean(fn) });
   clearTimeout(timer);
-  timer = setTimeout(() => { state.show = false; }, fn ? 6000 : 3800);
+  timer = setTimeout(() => { state.show = false; }, ms);
 }
 
 export function runToastAction() {

@@ -11,4 +11,7 @@ export const store = {
   }
 };
 
+/* versi lama menyimpan antrean kiriman spreadsheet (nama & nomor HP) di perangkat pengunjung: dihapus */
+try { localStorage.removeItem('tbx-db-antrian'); } catch { /* penyimpanan tidak tersedia */ }
+
 export const readHistory = () => (store.get(HISTORY_KEY) || []).filter((h) => h && h.sum);

@@ -363,6 +363,12 @@ export function waTo(value, text = '') {
 /** Tautan WhatsApp toko berisi pesan pesanan dari hasil hitung (tanpa hasil: tanpa pesan) */
 export const storeWaLink = (value, R, S) => waTo(value, R ? orderText(R, S) : '');
 
+/** Pesan yang sudah terisi di chat WhatsApp toko setelah "Simpan PDF" (PDF-nya dilampirkan pengunjung) */
+const PDF_WA_TEXT = `Halo, Kak. Saya ada kebutuhan proyek dengan spesifikasi seperti yang tercantum pada PDF tersebut. Sebelum melanjutkan, saya ingin bertanya dan berdiskusi terlebih dahulu terkait beberapa hal. Apakah Kakak berkenan?
+
+Terima kasih Kak.`;
+export const pdfWaLink = () => waTo(CONFIG.tautan.whatsapp || CONFIG.whatsapp, PDF_WA_TEXT);
+
 /* ---------- nomor HP ---------- */
 /** Kosong boleh (opsional). Bila diisi: angka, spasi, +, -, titik atau kurung, 9–15 digit. */
 export function phoneError(v) {

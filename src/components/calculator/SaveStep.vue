@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useCalculator } from '../../composables/useCalculator.js';
-import { computeAll, loadState, packWords, waLink } from '../../lib/calc.js';
+import { computeAll, loadState, packWords, pdfWaLink, waLink } from '../../lib/calc.js';
 import { dateStr, fs } from '../../lib/format.js';
 import BaseButton from '../ui/BaseButton.vue';
 import BaseIcon from '../ui/BaseIcon.vue';
@@ -80,6 +80,9 @@ const onFmtKey = (e) => {
         Bagikan ke WhatsApp
       </BaseButton>
     </div>
+    <p v-if="cur.v === 'pdf' && pdfWaLink()" class="mt-3 text-[13px] leading-[1.45] text-muted">
+      Setelah PDF terunduh, lanjutkan di chat WhatsApp Terbaix. Pesannya sudah terisi, tinggal lampirkan PDF-nya.
+    </p>
 
     <div v-if="rows.length" class="mt-[22px] border-t border-line pt-[18px]">
       <h4 class="mb-2.5 text-[15px] font-semibold">Riwayat di perangkat ini</h4>

@@ -43,6 +43,18 @@ export async function saveFile(name, blob) {
   return true;
 }
 
+/** iPhone/iPad (iPadOS mengaku sebagai Mac, dibedakan dari layar sentuhnya) */
+export const isIOS = () =>
+  /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+/** Buka tautan di tab baru. @returns false bila diblokir browser */
+export function openTab(url) {
+  const w = window.open(url, '_blank');
+  if (!w) return false;
+  try { w.opener = null; } catch { /* tab sudah berpindah situs */ }
+  return true;
+}
+
 export async function copyText(t) {
   try {
     await navigator.clipboard.writeText(t);

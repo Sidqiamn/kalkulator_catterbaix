@@ -2,8 +2,6 @@
 import { computed, ref, watch } from 'vue';
 import { useCalculator } from '../../composables/useCalculator.js';
 import { phoneError } from '../../lib/calc.js';
-import { databaseOn } from '../../lib/database.js';
-import BaseIcon from '../ui/BaseIcon.vue';
 import ActionFan from './ActionFan.vue';
 import BidangPanel from './BidangPanel.vue';
 import StepCard from './StepCard.vue';
@@ -60,11 +58,6 @@ const onHp = (e) => {
         />
         <span v-if="showHpErr" id="hpErr" class="text-[13px] font-[550] text-err">{{ hpErr }}</span>
       </div>
-
-      <p v-if="databaseOn()" class="col-span-full -mt-1 flex items-start gap-2 text-[13px] leading-[1.45] text-muted">
-        <BaseIcon name="lock" size="size-[15px]" class="mt-[1px] text-accent" />
-        <span>Nama proyek, nomor HP, dan hasil hitung dikirim ke tim Terbaix saat Anda menekan Hitung kebutuhan, agar kami dapat membantu pesanan Anda.</span>
-      </p>
 
       <hr aria-hidden="true" class="col-span-full my-0.5 border-0 border-t border-dashed border-line" />
     </div>

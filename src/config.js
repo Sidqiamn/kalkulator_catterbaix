@@ -19,19 +19,6 @@ export const CONFIG = {
   maksRiwayat: 12,                   // jumlah riwayat yang disimpan di perangkat pengunjung
 
   /*
-   * Database spreadsheet: setiap klik "Hitung kebutuhan" mengirim isian + hasilnya (satu baris).
-   * url  : alamat Web App Google Apps Script (berakhiran /exec) atau endpoint server Anda.
-   *        Kosong = tidak ada data yang dikirim. Panduan: integrasi/README.md di proyek catterbaix_bgp
-   * kunci: opsional, harus sama dengan KUNCI di Code.gs / variabel DB_KUNCI di server (penyaring kiriman iseng).
-   * JANGAN menaruh file kunci service account (private key) di sini: kode website bisa dibaca siapa saja.
-   */
-  database: {
-    url: 'https://script.google.com/macros/s/AKfycbypvE6kw3J5rBn2UrFOYHIBraUhaYJSCriuGiXLOR6v_5Jn8fx9rAAm4HuhxiX-lbBraA/exec',
-    kunci: '',
-    sumber: 'Website Terbaix'
-  },
-
-  /*
    * Tombol yang muncul setelah "Hitung kebutuhan" diklik. Isi dengan alamat toko Anda.
    * Tombol yang tautannya masih kosong tetap tampil, tetapi hanya memberi pesan "belum tersedia".
    */
