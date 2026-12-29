@@ -50,7 +50,7 @@ const [DS_MIN, DS_MAX] = CONFIG.dayaSebar;
 const FACTS = [
   [`${DS_MIN}–${DS_MAX} m²/kg`, 'daya sebar per lapis'],
   ['2 lapis', 'dijamin menutup'],
-  ['½ jam', 'kering permukaan']
+  ['30 menit', 'kering sentuh permukaan']
 ];
 </script>
 
